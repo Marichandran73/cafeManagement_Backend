@@ -5,11 +5,10 @@ import User from "../models/User.js";
 export const protect = async (req, res, next) => {
   let token;
 
-  const authHeader = req.headers.authorization; // headers are lowercased
-  console.log("header tokens", authHeader);
+  const authHeader = req.headers.authorization; 
 
   if (authHeader && authHeader.startsWith("Bearer ")) {
-    token = authHeader.split(" ")[1]; // split by space
+    token = authHeader.split(" ")[1]; 
   }
 
   if (!token) {
@@ -18,10 +17,8 @@ export const protect = async (req, res, next) => {
 
   try {
     const decoded = jwt.verify(token, process.env.JWT_SECRET);
-    console.log("decoded", decoded);
 
     req.user = await User.findById(decoded.id).select("-password");
-    console.log("user", req.user);
 
     if (!req.user) {
       return res.status(401).json({ message: "User not found, token invalid" });
